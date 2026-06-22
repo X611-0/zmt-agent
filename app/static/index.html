@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自媒体智能助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧导航 -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>自媒体智能助手</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-mode="hotspot">
+                    <i class="fas fa-fire"></i>
+                    <span>热点追踪</span>
+                </li>
+                <li class="nav-item" data-mode="content">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>内容生成</span>
+                </li>
+                <li class="nav-item" data-mode="video">
+                    <i class="fas fa-video"></i>
+                    <span>爆款拆解</span>
+                </li>
+                <li class="nav-item" data-mode="analysis">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </li>
+                <li class="nav-item" data-mode="quality">
+                    <i class="fas fa-magnifying-glass-chart"></i>
+                    <span>质量检测</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>服务运行中</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="header">
+                <h1 class="page-title" id="pageTitle">
+                    <i class="fas fa-fire"></i>
+                    热点追踪
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-icon" id="clearChat" title="清空对话">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="btn-icon" id="exportChat" title="导出对话">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 对话区域 -->
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- 欢迎消息 -->
+                    <div class="welcome-screen" id="welcomeScreen">
+                        <div class="welcome-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>自媒体智能助手</h2>
+                        <p>选择左侧功能模块，开始你的创作之旅</p>
+                        <div class="quick-actions">
+                            <button class="quick-btn" data-action="hotspot">
+                                <i class="fas fa-fire"></i>
+                                <span>今日热点</span>
+                            </button>
+                            <button class="quick-btn" data-action="content">
+                                <i class="fas fa-pen-fancy"></i>
+                                <span>生成文案</span>
+                            </button>
+                            <button class="quick-btn" data-action="video">
+                                <i class="fas fa-video"></i>
+                                <span>爆款拆解</span>
+                            </button>
+                            <button class="quick-btn" data-action="quality">
+                                <i class="fas fa-magnifying-glass-chart"></i>
+                                <span>质量检测</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-options" id="inputOptions">
+                        <!-- 动态选项区域 -->
+                    </div>
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="userInput" 
+                            placeholder="输入你的问题或需求..." 
+                            rows="1"
+                        ></textarea>
+                        <button class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-hints" id="inputHints">
+                        <!-- 动态提示区域 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <span>正在处理...</span>
+        </div>
+    </div>
+
+    <!-- 图片上传模态框 -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>上传图片</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>点击或拖拽图片到此处</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+                <div class="preview-area" id="previewArea" hidden>
+                    <img id="imagePreview" src="" alt="预览">
+                </div>
+                <div class="form-group">
+                    <label>平台（可选）</label>
+                    <select id="platformHint">
+                        <option value="">自动识别</option>
+                        <option value="douyin">抖音</option>
+                        <option value="bilibili">哔哩哔哩</option>
+                        <option value="xiaohongshu">小红书</option>
+                        <option value="weibo">微博</option>
+                        <option value="kuaishou">快手</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>赛道（可选）</label>
+                    <select id="trackHint">
+                        <option value="">自动识别</option>
+                        <option value="科技数码">科技数码</option>
+                        <option value="美食探店">美食探店</option>
+                        <option value="情感">情感</option>
+                        <option value="知识教程">知识教程</option>
+                        <option value="娱乐搞笑">娱乐搞笑</option>
+                        <option value="生活日常">生活日常</option>
+                        <option value="健身运动">健身运动</option>
+                        <option value="财经投资">财经投资</option>
+                        <option value="母婴育儿">母婴育儿</option>
+                        <option value="游戏">游戏</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelUpload">取消</button>
+                <button class="btn btn-primary" id="confirmUpload">开始分析</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=20260315-4"></script>
+</body>
+</html>
