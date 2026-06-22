@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+.env.*
+.git/
+.gitignore
+.vscode/
+.idea/
+# keep runtime data outside image build context
+/data/
